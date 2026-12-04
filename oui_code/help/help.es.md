@@ -49,7 +49,8 @@ en su texto, donde se resalta.
   **Intro**: otro archivo Markdown se lee en la vista previa, como en un navegador, y **Alt+Izquierda** y
   **Alt+Derecha** van atrás y adelante; una sección de uno va a su título; una dirección web se abre en el navegador.
   **Ctrl+Mayús+E** abre para editarlo el archivo que enseña la vista previa. **Ctrl+F** busca en el texto de la
-  vista previa tal como lo enseña, como en un documento, desde lo primero que está a la vista.
+  vista previa tal como lo enseña, como en un documento, desde lo primero que está a la vista; su texto
+  se selecciona con el ratón o con **Ctrl+A**, y se copia con **Ctrl+C**.
 
 - **Ctrl+T** abre una pestaña nueva, de lo que vaya a tener: un archivo nuevo, una terminal, la calculadora, un
   script o una interfaz interactivos, la comparación de dos archivos, la lista de tareas o los TODO del código.
@@ -502,7 +503,7 @@ El clic derecho pega.
 **Ayuda > Buscar actualizaciones**, o el botón de **Ayuda > Acerca de**, pregunta a GitHub por la última versión,
 con curl, wget o PowerShell, lo que haya en el sistema. Si es más nueva:
 
-- Instalado con `install.sh` en `~/.local/bin`, o con `install.ps1` en `%LOCALAPPDATA%\Programs\oui_code`,
+- Instalado con `install.sh` en `~/.local/bin`, o con su instalador en `%LOCALAPPDATA%\Programs\oui_code`,
   **Instalar** la descarga, la comprueba con el `SHA256SUMS` de la versión y la pone en lugar de esta; es la que se
   abre la próxima vez.
 - Instalado con APT, en `/usr/bin`, se actualiza con el resto del sistema: `sudo apt update && sudo apt upgrade`.
@@ -517,7 +518,7 @@ cuando se le pide.
 OUI Code en su variante GUI se abre también en una ventana del escritorio: desde el menú del escritorio, o
 escribiendo `oui_code --window` en una terminal. Todo funciona como en la terminal, y le llegan las teclas que una terminal se queda para
 sí. **Ver > Tema** elige su aspecto, con los colores del editor, y **Ctrl++**, **Ctrl+-** y **Ctrl+0** agrandan el texto, lo encogen o lo dejan
-como estaba; las dos cosas se guardan para la próxima vez. Las pestañas se pueden arrastrar por su título, a otro
+como estaba; las dos cosas se guardan para la próxima vez. El botón central en una pestaña la cierra. Las pestañas se pueden arrastrar por su título, a otro
 sitio de su grupo o a otro grupo. Escrito en una terminal sin `--window`, funciona en la terminal, como
 la variante de terminal.
 

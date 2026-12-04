@@ -26,6 +26,11 @@
 
 using namespace olagarro;
 
+#ifdef OUI_CALC_WINDOW
+// Defined by olagarro_embed_files().
+std::vector<std::string_view> embedded_icon();
+#endif
+
 // Defined in the source CMake generates from oui_calc/translations.
 std::vector<std::string_view> embedded_oui_calc_catalogs();
 
@@ -72,7 +77,7 @@ int main(int argument_count, char* const* const arguments)
         oui::WindowOptions window_options;
         window_options.title = "OUI Calc";
         window_options.geometry.size = {640, 480};
-        window_options.icon = oui::text_icon("=", {255, 255, 255}, {0, 0, 170});
+        window_options.icon = oui::svg_icon(embedded_icon().front());
         backend = oui::window_backend(window_options);
         theme = oui::classic_theme();
 #else

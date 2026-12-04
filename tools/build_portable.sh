@@ -138,9 +138,17 @@ EOF
         for program in oui_code oui_run oui_calc; do
             $toolchain/x86_64-w64-mingw32-strip -o /work/$program$SUFFIX.exe /work/bin/$program$SUFFIX.exe
         done
+        # What the Start menu starts those with a window with.
+        if [ "$GUI" = 1 ]; then
+            cmake --build /work/build --target oui_codew oui_calcw >/dev/null
+            for program in oui_codew oui_calcw; do
+                $toolchain/x86_64-w64-mingw32-strip -o /work/$program.exe /work/bin/$program.exe
+            done
+        fi
         chmod -R a+rwX /work
     '
     programs="oui_code$suffix.exe oui_run$suffix.exe oui_calc$suffix.exe"
+    [[ $gui -eq 1 ]] && programs="$programs oui_codew.exe oui_calcw.exe"
 elif [[ $gui -eq 1 ]]; then
     "$engine" run --rm -v "$root:/src:ro,Z" -v "$work:/work:Z" -e "CMAKE_BUILD_PARALLEL_LEVEL=$jobs" -e "COMMON=$common" -e "TARGETS=$targets" \
         docker.io/library/ubuntu:22.04 sh -euc '

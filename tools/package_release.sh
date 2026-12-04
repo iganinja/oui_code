@@ -5,6 +5,7 @@
 #   oui_code-<system>-<processor>-<kind>.tar.gz, or .zip for Windows: the programs of that kind, with LICENSE and
 #       THIRD_PARTY_NOTICES.txt, the licences of what they carry;
 #   <program>-<system>-<processor>-<kind>, with .exe for Windows: each program alone, as oui_code-linux-x86_64-gui;
+#   oui_code-setup.exe: the installer of Windows' gui programs, which tools/build_setup.sh makes;
 #   oui-pack-linux-<processor>-<kind>.deb: the Linux programs of a kind as a Debian package, installed in /usr/bin
 #       with sudo dpkg -i, and upgraded by installing a newer one the same way; the gui one also puts OUI Code and
 #       OUI Calc in the desktop's menu, with their icons, from tools/linux_desktop;
@@ -77,11 +78,14 @@ for built in "$root"/dist/*-*-terminal "$root"/dist/*-*-gui; do
     notices "$notice_system" "$kind" > "$package/THIRD_PARTY_NOTICES.txt"
     if [[ "$system" == windows ]]; then
         (cd "$work" && zip -q -r -X "$release/oui_code-$name.zip" "oui_code-$name")
+        [[ "$kind" == gui ]] && "$root/tools/build_setup.sh" "$package" "$release/oui_code-setup.exe"
     else
         tar -C "$work" --owner=0 --group=0 --numeric-owner -czf "$release/oui_code-$name.tar.gz" "oui_code-$name"
     fi
     for program in "$built"/*; do
         file="$(basename "$program")"
+        # What starts another from the Start menu is nothing alone.
+        [[ "$file" == *w.exe ]] && continue
         extension=""
         [[ "$file" == *.exe ]] && extension=.exe
         base="${file%.exe}"
@@ -169,7 +173,5 @@ Replaces: oui-pack
 done
 
 notices all all > "$release/THIRD_PARTY_NOTICES.txt"
-# The Windows installer that is opened with a double click.
-"$root/tools/make_install_cmd.sh" "$root/install.ps1" "$release/install.cmd"
 (cd "$release" && sha256sum -- * > SHA256SUMS)
 ls -l "$release"

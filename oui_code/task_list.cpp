@@ -428,7 +428,10 @@ TasksView::TasksView(oui::Application& application, std::filesystem::path file)
     {
         ui.get<oui::Grid>("add_row").set_columns({oui::Length::cells(0), oui::Length::fill(), oui::Length::cells(0)});
     }
-    static_cast<void>(ui.get<oui::Button>("add").on_clicked([this] { add_task(); }));
+    auto& add_button{ui.get<oui::Button>("add")};
+    static_cast<void>(add_button.on_clicked([this] { add_task(); }));
+    add_button.set_tooltip(
+        oui::translate("Tasks", "Adds a task: Alt+A anywhere in this tab, or Enter or Insert in the list"));
     m_title = &ui.get<oui::LineEdit>("title");
     // Each change shows in the list and is saved at once, as the note's are; a task keeps its title while the field
     // is empty.

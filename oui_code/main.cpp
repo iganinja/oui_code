@@ -27,10 +27,17 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <system_error>
 #include <utility>
+#include <vector>
 
 using namespace olagarro;
+
+#ifdef OUI_CODE_WINDOW
+// Defined by olagarro_embed_files().
+std::vector<std::string_view> embedded_icon();
+#endif
 
 int main(int argument_count, char* const* const arguments)
 {
@@ -180,8 +187,7 @@ int main(int argument_count, char* const* const arguments)
     {
         oui::WindowOptions window_options;
         window_options.title = "OUI Code";
-        // Turbo C's blue, as OUI Code is in the terminal.
-        window_options.icon = oui::text_icon("OC", {0, 0, 170}, {255, 255, 255});
+        window_options.icon = oui::svg_icon(embedded_icon().front());
         // Where the window was left.
         window_options.geometry = window_geometry_from(settings);
         auto screen{oui::window_backend(window_options)};

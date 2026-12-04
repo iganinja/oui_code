@@ -14,9 +14,16 @@
 #include <functional>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <utility>
+#include <vector>
 
 using namespace olagarro;
+
+#ifdef OUI_RUN_WINDOW
+// Defined by olagarro_embed_files().
+std::vector<std::string_view> embedded_icon();
+#endif
 
 namespace
 {
@@ -732,8 +739,7 @@ void Host::open_window(const std::string& title)
     {
         oui::WindowOptions options;
         options.title = title;
-        // The colours JavaScript is known by.
-        options.icon = oui::text_icon("JS", {240, 219, 79}, {0, 0, 0});
+        options.icon = oui::svg_icon(embedded_icon().front());
         auto desktop{oui::window_backend(options)};
         m_screen = desktop.get();
         m_application.set_backend(std::move(desktop));

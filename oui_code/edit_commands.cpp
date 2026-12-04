@@ -14,6 +14,17 @@ using namespace olagarro;
 namespace
 {
 
+// The text the editing commands work on: the one with the focus, as a task's note, or else the document of the active
+// group; none when there is neither.
+[[nodiscard]] oui::TextEdit* edited_text(oui::Application& application, Editors& editors)
+{
+    if(auto* const focused{dynamic_cast<oui::TextEdit*>(application.focused())})
+    {
+        return focused;
+    }
+    return selected_document_editor(editors.active().tabs);
+}
+
 // A command that does `action` to the document of the active group, when there is one.
 template <typename Action> auto on_current_editor(Editors& editors, Action action)
 {
@@ -33,10 +44,7 @@ void Workbench::register_edit_commands()
     m_application.commands().register_command("edit.undo", oui::translate("Commands", "Undo"),
                                               [this]
                                               {
-                                                  auto& group{m_editors.active()};
-                                                  auto& tabs_reference{group.tabs};
-
-                                                  if(auto* const current{selected_document_editor(tabs_reference)})
+                                                  if(auto* const current{edited_text(m_application, m_editors)})
                                                   {
                                                       static_cast<void>(current->undo());
                                                   }
@@ -44,10 +52,7 @@ void Workbench::register_edit_commands()
     m_application.commands().register_command("edit.redo", oui::translate("Commands", "Redo"),
                                               [this]
                                               {
-                                                  auto& group{m_editors.active()};
-                                                  auto& tabs_reference{group.tabs};
-
-                                                  if(auto* const current{selected_document_editor(tabs_reference)})
+                                                  if(auto* const current{edited_text(m_application, m_editors)})
                                                   {
                                                       static_cast<void>(current->redo());
                                                   }
@@ -56,15 +61,21 @@ void Workbench::register_edit_commands()
         "edit.copy", oui::translate("Commands", "Copy"),
         [this]
         {
-            auto& group{m_editors.active()};
-            auto& tabs_reference{group.tabs};
-
             if(auto* const current{dynamic_cast<oui::LineEdit*>(m_application.focused())})
             {
                 static_cast<void>(m_application.clipboard().set_text(current->selected_text()));
                 return;
             }
-            if(auto* const current{selected_document_editor(tabs_reference)})
+            // Text only to read, as a preview of Markdown.
+            if(auto* const current{dynamic_cast<oui::MarkdownView*>(m_application.focused())})
+            {
+                if(const auto selected{current->selected_text()}; !selected.empty())
+                {
+                    static_cast<void>(m_application.clipboard().set_text(selected));
+                }
+                return;
+            }
+            if(auto* const current{edited_text(m_application, m_editors)})
             {
                 static_cast<void>(m_application.clipboard().set_text(current->selected_text()));
             }
@@ -73,16 +84,13 @@ void Workbench::register_edit_commands()
         "edit.cut", oui::translate("Commands", "Cut"),
         [this]
         {
-            auto& group{m_editors.active()};
-            auto& tabs_reference{group.tabs};
-
             if(auto* const current{dynamic_cast<oui::LineEdit*>(m_application.focused())})
             {
                 static_cast<void>(m_application.clipboard().set_text(current->selected_text()));
                 current->paste({});
                 return;
             }
-            if(auto* const current{selected_document_editor(tabs_reference)})
+            if(auto* const current{edited_text(m_application, m_editors)})
             {
                 static_cast<void>(m_application.clipboard().set_text(current->selected_text()));
                 current->paste({});
@@ -92,15 +100,12 @@ void Workbench::register_edit_commands()
         "edit.paste", oui::translate("Commands", "Paste"),
         [this]
         {
-            auto& group{m_editors.active()};
-            auto& tabs_reference{group.tabs};
-
             if(auto* const current{dynamic_cast<oui::LineEdit*>(m_application.focused())})
             {
                 current->paste(m_application.clipboard().text());
                 return;
             }
-            if(auto* const current{selected_document_editor(tabs_reference)})
+            if(auto* const current{edited_text(m_application, m_editors)})
             {
                 current->paste(m_application.clipboard().text());
             }
@@ -109,15 +114,17 @@ void Workbench::register_edit_commands()
         "edit.select_all", oui::translate("Commands", "Select All"),
         [this]
         {
-            auto& group{m_editors.active()};
-            auto& tabs_reference{group.tabs};
-
             if(auto* const current{dynamic_cast<oui::LineEdit*>(m_application.focused())})
             {
                 current->select_all();
                 return;
             }
-            if(auto* const current{selected_document_editor(tabs_reference)})
+            if(auto* const current{dynamic_cast<oui::MarkdownView*>(m_application.focused())})
+            {
+                current->select_all();
+                return;
+            }
+            if(auto* const current{edited_text(m_application, m_editors)})
             {
                 current->select_all();
             }

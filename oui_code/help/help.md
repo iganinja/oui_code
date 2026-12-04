@@ -44,7 +44,8 @@ lit up.
   **Enter**: another Markdown file is read in the preview, as in a browser, and **Alt+Left** and **Alt+Right** go
   back and forward; a section of one goes to its heading; a web address opens in the browser.
   **Ctrl+Shift+E** opens the file the preview shows to edit it. **Ctrl+F** finds in the preview's text as it shows
-  it, as in a document, from the top of what is in view.
+  it, as in a document, from the top of what is in view; its text is selected with the mouse or **Ctrl+A**, and
+  copied with **Ctrl+C**.
 
 - **Ctrl+T** opens a new tab, of what it is to hold: a new file, a terminal, the calculator, an interactive script
   or user interface, a comparison of two files, the task list or the code's TODOs.
@@ -481,7 +482,7 @@ right click pastes.
 **Help > Check for Updates**, or the button in **Help > About**, asks GitHub for the latest version, with curl,
 wget or PowerShell, whichever the system has. When it is newer:
 
-- Installed by `install.sh` in `~/.local/bin`, or by `install.ps1` in `%LOCALAPPDATA%\Programs\oui_code`, **Install**
+- Installed by `install.sh` in `~/.local/bin`, or by its installer in `%LOCALAPPDATA%\Programs\oui_code`, **Install**
   downloads it, checks it against the release's `SHA256SUMS` and puts it in place of this one; it is the one that
   starts the next time.
 - Installed by APT, in `/usr/bin`, it is updated with the rest of the system: `sudo apt update && sudo apt upgrade`.
@@ -497,7 +498,7 @@ OUI Code in its GUI kind also opens in a desktop window: from the desktop's menu
 a terminal.
 Everything works as in the terminal, and the keys a terminal keeps for itself reach it. **View > Theme** picks its
 look, the editor's colours with it, and **Ctrl++**, **Ctrl+-** and **Ctrl+0** make the text bigger, smaller or as it was; it keeps both for the
-next time. Tabs can be dragged by their title, to another place among their group's or to another group. Typed in a terminal without `--window`, it runs in the terminal, like the terminal kind.
+next time. The middle button on a tab closes it. Tabs can be dragged by their title, to another place among their group's or to another group. Typed in a terminal without `--window`, it runs in the terminal, like the terminal kind.
 
 ## Terminals
 

@@ -436,6 +436,14 @@ test("Alt+A adds a task from anywhere in the task list's tab, and what is typed 
            true);
 });
 
+test("Ctrl+A selects all of a task's note, as in any text", async () => {
+    const lists = {"my_tasks.md": "- [ ] Water the plants\n"};
+    const shown = await session(ouiCode, ["my_tasks.md"], lists, ["\x1ba", "Ring Ana", keys.enter, "about the party",
+        "\x01", "later"]);
+    expect("what it said", shown.find("about the party"), null);
+    expect("what was typed over it", shown.find("later") !== null, true);
+});
+
 test("Ctrl+T offers every kind of tab: the calculator among them", async () => {
     const shown = await session(ouiCode, ["left.txt"], files, ["\x14"]);
     for (const title of ["New File", "New Terminal", "Calculator", "Interactive Script", "Interactive UI",

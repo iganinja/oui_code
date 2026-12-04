@@ -418,7 +418,8 @@
       "Write what there is to do.": "Escribe qué hay que hacer.",
       "Open as Task List": "Abrir como lista de tareas",
       "Only a file opens as a task list: save it first.": "Solo un archivo se abre como lista de tareas: guárdalo antes.",
-      "{0} holds more than tasks: kept as a task list, the rest of it would be lost.": "{0} tiene más que tareas: guardado como lista de tareas, se perdería lo demás."
+      "{0} holds more than tasks: kept as a task list, the rest of it would be lost.": "{0} tiene más que tareas: guardado como lista de tareas, se perdería lo demás.",
+      "Adds a task: Alt+A anywhere in this tab, or Enter or Insert in the list": "Añade una tarea: Alt+A en cualquier parte de esta pestaña, o Intro o Insertar en la lista"
     },
     "TasksMenu": {
       "&New Task": "&Nueva tarea",
